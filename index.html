@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- черновик: убрать перед запуском рекламы -->
+<meta name="color-scheme" content="only light">
+<title>Как собрать ИИ-агента для бизнеса за один вечер — эфир Nextbot 24 декабря</title>
+<meta name="description" content="Бесплатный эфир 24 декабря, 17:00 по Москве / 19:00 по Астане. Основатель Nextbot покажет, как ИИ собирает агента для бизнеса по задаче, описанной словами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=17">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://nextbot.ru" target="_blank" rel="noopener"><img src="assets/nextbot-logo.png" alt="Nextbot" width="144" height="24"></a>
+    <div class="top-date">Бесплатный эфир · 24 декабря</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="chips">
+        <span class="chip accent">Бесплатный эфир</span>
+        <span class="chip"><svg class="chip-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-when="date">24 декабря</span></span>
+        <span class="chip"><svg class="chip-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-when="chip">17:00 Москва · 19:00 Астана</span></span>
+      </div>
+      <h1>Как собрать <em class="nw">ИИ-агента</em> <span class="nw">для бизнеса</span> <span class="nw">за один вечер</span> — <span class="nw">без программиста</span> и ручной настройки</h1>
+      <p class="lead">Покажем прямо на эфире, как собрать агента, просто описав задачу нейросети.</p>
+      <a class="btn btn-cta" href="#reg">Зарегистрироваться бесплатно</a>
+      <div class="countdown" id="countdown" aria-label="До начала эфира">
+        <div><b data-u="d">0</b><small data-l="d">дней</small></div>
+        <div><b data-u="h">0</b><small data-l="h">часов</small></div>
+        <div><b data-u="m">0</b><small data-l="m">минут</small></div>
+        <div><b data-u="s">0</b><small data-l="s">секунд</small></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <!-- Имитация диалога: клиент ставит задачу, Нексти собирает агента. Сценарий — в CHAT_SCRIPT внизу страницы -->
+      <div class="chat" aria-label="Пример: Нексти собирает агента по описанию задачи">
+        <div class="chat-head">
+          <span class="nexti-icon" aria-hidden="true">
+            <span class="nx-inner"><span class="nx-float">
+              <span class="nx nx-base"></span>
+              <span class="nx nx-half"></span>
+              <span class="nx nx-closed"></span>
+              <span class="nx nx-glance"></span>
+            </span></span>
+          </span>
+          <div class="chat-title"><b>Нексти</b><small>ИИ-помощник в кабинете Nextbot</small></div>
+          <span class="chat-online">в сети</span>
+        </div>
+        <div class="chat-body" id="chat-body"></div>
+        <div class="chat-input">
+          <span id="chat-typing" class="placeholder">Опишите задачу своими словами</span>
+          <span class="chat-send" aria-hidden="true">↑</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="program">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>На эфире разберём</h2>
+    </div>
+    <div class="grid-3">
+      <div data-reveal class="card">
+        <div class="num">1</div>
+        <h3>Как собрать агента за вечер, а не за неделю</h3>
+        <p>Без ручной правки настроек.</p>
+      </div>
+      <div data-reveal class="card">
+        <div class="num">2</div>
+        <h3>Как подключить агента к CRM, Kaspi и любым сервисам</h3>
+        <p>Без разработчика.</p>
+      </div>
+      <div data-reveal class="card">
+        <div class="num">3</div>
+        <h3>Как управлять агентом обычными сообщениями</h3>
+        <p>Пишете <span style="white-space:nowrap">ИИ-помощнику</span>, что нужно, — он настраивает агента, подключает сервисы и проверяет переписки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gifts" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>Подарки</h2>
+    </div>
+    <div class="gifts">
+      <div data-reveal class="card gift">
+        <div class="gift-ic gift-ic--box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g class="lid"><rect x="3" y="7" width="18" height="4" rx="1"/><path d="M12 7c-1.5-3-5-3.5-5-1.2C7 7 9.5 7 12 7zM12 7c1.5-3 5-3.5 5-1.2C17 7 14.5 7 12 7z"/></g><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8M12 7v14"/></svg></div>
+        <div>
+        <span class="gift-label">За регистрацию</span>
+        <h3>Готовая интеграция с Kaspi Магазином</h3>
+        <p>Агент видит заказы вашего магазина и сам отвечает покупателям. Откроется сразу после регистрации.</p>
+        </div>
+      </div>
+      <div data-reveal class="card gift">
+        <div class="gift-ic gift-ic--pct" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div>
+        <div>
+        <span class="gift-label">Тем, кто досмотрит до конца</span>
+        <h3>Скидка до <span class="todo">X</span>% на первый месяц</h3>
+        <p>Только для участников эфира. Подключите тариф со скидкой и соберите своего агента за праздники.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>Что такое Nextbot</h2>
+      <p>Платформа для создания <span style="white-space:nowrap">ИИ-агентов</span> — ботов, которые сами отвечают клиентам в мессенджерах и на сайте. Автоматизирует общение и продажи, чтобы каждая заявка получала ответ и доходила до результата.</p>
+    </div>
+    <div data-reveal class="card about-card">
+      <div class="about-logos">
+        <div class="logo-title">Работает с вашими мессенджерами и CRM</div>
+        <div class="logo-grid">
+          <div class="logo-cell"><img src="assets/logos/whatsapp.svg" alt="WhatsApp" title="WhatsApp" class=sq></div>
+          <div class="logo-cell"><img src="assets/logos/telegram.svg" alt="Telegram" title="Telegram" class=sq></div>
+          <div class="logo-cell"><img src="assets/logos/vk.svg" alt="ВКонтакте" title="ВКонтакте" class=sq></div>
+          <div class="logo-cell"><img src="assets/logos/avito.svg" alt="Авито" title="Авито"></div>
+          <div class="logo-cell"><img src="assets/logos/bitrix24.svg" alt="Битрикс24" title="Битрикс24"></div>
+          <div class="logo-cell"><img src="assets/logos/amocrm.png" alt="amoCRM" title="amoCRM"></div>
+          <div class="logo-cell"><img src="assets/logos/1c.svg" alt="1С" title="1С" class=sq></div>
+          <div class="logo-cell"><img src="assets/logos/moysklad.svg" alt="МойСклад" title="МойСклад"></div>
+        </div>
+        <div class="logo-note">А также MAX, чат на сайте, YClients, Google Таблицы и другие сервисы</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reg" style="padding-top:0">
+  <div class="wrap">
+    <div data-reveal class="card">
+      <div class="reg" id="reg-block">
+        <div class="reg-info">
+          <h2>Регистрация на эфир</h2>
+          <ul class="reg-facts">
+            <li><span class="ri-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="ri-text"><small>Когда</small><span data-when="fact">24 декабря, <span class="nw">17:00 по Москве</span> / <span class="nw">19:00 по Астане</span></span><br><span class="ri-sub">60–90 минут</span></span></li>
+            <li><span class="ri-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><span class="ri-text"><small>Где</small>Онлайн. Ссылку пришлём за час до начала</span></li>
+            <li><span class="ri-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="ri-text"><small>Ведёт</small>Константин Бегенеев, основатель Nextbot</span></li>
+            <li><span class="ri-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></svg></span><span class="ri-text"><small>Подарок</small>Интеграция с Kaspi сразу после регистрации</span></li>
+          </ul>
+        </div>
+
+        <form id="form" novalidate>
+          <div class="field" id="f-name">
+            <label class="t" for="name">Имя</label>
+            <input type="text" id="name" name="name" autocomplete="given-name" placeholder="Алексей">
+            <div class="error">Напишите, как к вам обращаться</div>
+          </div>
+
+          <div class="field" id="f-contact">
+            <label class="t" for="phone">Телефон <small>— пришлём ссылку и напоминания в WhatsApp</small></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 123-45-67">
+            <div class="error">Укажите номер с кодом страны</div>
+          </div>
+
+          <!-- Метки источника: заполняются из адреса страницы (?utm_source=…&ref=…) -->
+          <input type="hidden" name="utm_source">
+          <input type="hidden" name="utm_medium">
+          <input type="hidden" name="utm_campaign">
+          <input type="hidden" name="utm_content">
+          <input type="hidden" name="ref">
+
+          <div class="field" id="f-consent">
+            <label class="consent">
+              <input type="checkbox" name="consent" id="consent">
+              <!-- Текст согласия и ссылка на политику — от юриста (Григорий) -->
+              <span class="todo">Согласен на обработку персональных данных в соответствии с <a href="https://app.nextbot.kz/docs/privacy_KZ.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+            </label>
+            <div class="error">Нужно согласие, чтобы мы могли прислать ссылку</div>
+          </div>
+
+          <button class="btn btn-cta" type="submit">Зарегистрироваться бесплатно</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Телефон: закреплённая кнопка, появляется после первого экрана и прячется у формы -->
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true"><a class="btn btn-cta" href="#reg" tabindex="-1">Зарегистрироваться бесплатно</a></div>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-brand"><img src="assets/nextbot-logo.png" alt="Nextbot" width="96" height="16" style="vertical-align:middle;opacity:.7;margin-right:10px">© 2026</div>
+    <address class="ft-req">
+      <p><span class="nw">ТОО «ИИ Платформа» ·</span> <span class="nw">БИН 241140003237 ·</span> <span class="nw">Астана, Казахстан</span></p>
+      <p><span class="nw"><a href="https://wa.me/77788961916" target="_blank" rel="noopener">+7 778 896 19 16</a> ·</span> <a href="mailto:dev@nextbot.kz">dev@nextbot.kz</a></p>
+      <p><span class="nw"><a href="https://app.nextbot.kz/docs/privacy_KZ.html" target="_blank" rel="noopener">Политика конфиденциальности</a> ·</span> <span class="nw"><a href="https://app.nextbot.kz/docs/privacy" target="_blank" rel="noopener">Обработка данных</a> ·</span> <a href="https://app.nextbot.kz/docs/agreement_kz" target="_blank" rel="noopener">Публичная оферта</a></p>
+    </address>
+  </div>
+</footer>
+
+<script src="assets/local-time.js?v=2"></script>
+<script>
+  // Эфир: 24.12.2026, 17:00 по Москве = 14:00 UTC; длительность до 1,5 часа
+  const START = new Date(Date.UTC(2026, 11, 24, 14, 0, 0));
+
+  // Плавное появление блоков при прокрутке. Без IntersectionObserver или при «уменьшить движение» всё видно сразу.
+  (function reveal() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('reveal-on');
+    // Карточки одной группы появляются по очереди
+    document.querySelectorAll('.grid-3, .gifts').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--d', i * 120 + 'ms')));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  })();
+
+  // Закреплённая кнопка на телефоне: видна, когда первый экран прокручен, а форма и подвал ещё не на экране
+  (function stickyCta() {
+    const bar = document.getElementById('sticky-cta');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    const seen = new Map();
+    const update = () => {
+      const show = !seen.get('hero') && !seen.get('reg') && !seen.get('foot');
+      bar.classList.toggle('show', show);
+      bar.setAttribute('aria-hidden', String(!show));
+      bar.querySelector('a').tabIndex = show ? 0 : -1;
+    };
+    const watch = (el, key) => new IntersectionObserver(([e]) => { seen.set(key, e.isIntersecting); update(); }).observe(el);
+    watch(document.querySelector('.hero'), 'hero');
+    watch(document.getElementById('reg'), 'reg');
+    watch(document.querySelector('footer'), 'foot');
+  })();
+
+  // Обратный отсчёт
+  const cd = document.getElementById('countdown');
+  const FORMS = { d: ['день', 'дня', 'дней'], h: ['час', 'часа', 'часов'], m: ['минута', 'минуты', 'минут'], s: ['секунда', 'секунды', 'секунд'] };
+  function plural(n, one, few, many) {
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return one;
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+    return many;
+  }
+  function tick() {
+    let s = Math.max(0, Math.floor((START - new Date()) / 1000));
+    const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+    for (const k in v) {
+      cd.querySelector(`[data-u="${k}"]`).textContent = v[k];
+      cd.querySelector(`[data-l="${k}"]`).textContent = plural(v[k], ...FORMS[k]);
+    }
+    if (s === 0) cd.style.display = 'none';
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Имитация диалога с Нексти: печатает задачу, Нексти собирает агента по шагам, затем повтор
+  const CHAT_SCRIPT = {
+    greeting: 'Привет! Я Нексти, ваш <span class="nw">ИИ-помощник</span>. Опишите задачу, и я соберу для вас агента.',
+    task: 'Продаю ёлки через Авито. Нужен агент: отвечает про цены и размеры, принимает заказ на доставку и присылает его мне в Telegram',
+    intro: 'Понял задачу. Собираю агента:',
+    steps: [
+      'Роль и тон: вежливый продавец ёлок',
+      'Справочник: цены, размеры, наличие',
+      'Сценарий заказа: адрес, дата, телефон',
+      'Уведомление о заказе вам в Telegram',
+      'Проверка на тестовых диалогах',
+    ],
+    final: '<b>Агент готов.</b> Осталось подключить ваш аккаунт Авито в кабинете, и агент начнёт отвечать покупателям.',
+  };
+  (function chatDemo() {
+    const body = document.getElementById('chat-body');
+    const input = document.getElementById('chat-typing');
+    const placeholder = input.textContent;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const add = (cls, html) => { const el = document.createElement('div'); el.className = cls; el.innerHTML = html; body.appendChild(el); return el; };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finalState = () => {
+      body.innerHTML = '';
+      add('msg bot', CHAT_SCRIPT.greeting);
+      add('msg user', CHAT_SCRIPT.task);
+      add('msg bot', CHAT_SCRIPT.intro + '<ul>' + CHAT_SCRIPT.steps.map(t => `<li class="done"><i></i><span>${t}</span></li>`).join('') + '</ul>');
+      add('msg bot', CHAT_SCRIPT.final);
+    };
+    if (reduce) { finalState(); return; }
+    async function run() {
+      body.innerHTML = '';
+      input.textContent = placeholder; input.className = 'placeholder';
+      // От начала цикла до отправки задачи — 5 секунд: 0,3 + 0,9 + печать 3,4 + 0,4
+      await wait(300);
+      add('msg bot', CHAT_SCRIPT.greeting);
+      await wait(900);
+      input.textContent = ''; input.className = 'caret';
+      const TYPE_MS = 3400, t0 = performance.now(), n = CHAT_SCRIPT.task.length;
+      for (let i = 1; i <= n; i++) {
+        input.textContent = CHAT_SCRIPT.task.slice(0, i);
+        await wait(Math.max(0, t0 + TYPE_MS * i / n - performance.now()));
+      }
+      await wait(400);
+      input.textContent = placeholder; input.className = 'placeholder';
+      add('msg user', CHAT_SCRIPT.task);
+      await wait(700);
+      let t = add('typing', '<span></span><span></span><span></span>');
+      await wait(800); t.remove();
+      const m = add('msg bot', CHAT_SCRIPT.intro + '<ul></ul>');
+      const ul = m.querySelector('ul');
+      for (const step of CHAT_SCRIPT.steps) {
+        const li = document.createElement('li'); li.innerHTML = `<i></i><span>${step}</span>`; ul.appendChild(li);
+        await wait(550); li.classList.add('done'); await wait(150);
+      }
+      await wait(300);
+      t = add('typing', '<span></span><span></span><span></span>');
+      await wait(700); t.remove();
+      add('msg bot', CHAT_SCRIPT.final);
+      await wait(10000); // пауза перед повтором
+      run();
+    }
+    run();
+  })();
+
+  // Метки источника из адреса страницы
+  const params = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref'].forEach(k => {
+    const el = document.querySelector(`input[name="${k}"]`);
+    if (el && params.get(k)) el.value = params.get(k);
+  });
+
+
+  // Отправка формы. Сейчас — макет: данные пишутся в консоль браузера.
+  // Когда будет Бизон: заменить sendRegistration() на отправку в Бизон.
+  async function sendRegistration(data) {
+    console.log('Регистрация (макет, никуда не отправлена):', data);
+    return true;
+  }
+
+  const form = document.getElementById('form');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const check = [
+      ['f-name', (fd.get('name') || '').trim().length > 0],
+      ['f-contact', (fd.get('phone') || '').replace(/\D/g, '').length >= 10],
+      ['f-consent', !!fd.get('consent')],
+    ];
+    let ok = true;
+    check.forEach(([id, valid]) => { document.getElementById(id).classList.toggle('invalid', !valid); if (!valid) ok = false; });
+    if (!ok) { document.querySelector('.field.invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    const data = Object.fromEntries(fd.entries());
+    data.registered_at = new Date().toISOString();
+    if (await sendRegistration(data)) {
+      // Номер передаём через хранилище вкладки, а не через адрес: так он не попадёт в аналитику
+      sessionStorage.setItem('nb_reg', JSON.stringify({ name: data.name, phone: data.phone }));
+      location.href = 'spasibo.html';
+    }
+  });
+</script>
+</body>
+</html>

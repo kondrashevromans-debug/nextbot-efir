@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Вы зарегистрированы — эфир Nextbot 24 декабря</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=17">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://nextbot.ru" target="_blank" rel="noopener"><img src="assets/nextbot-logo.png" alt="Nextbot" width="144" height="24"></a>
+    <div class="top-date">Бесплатный эфир · 24 декабря</div>
+  </div>
+</header>
+
+<section class="thanks-page">
+  <div class="wrap">
+    <div class="card">
+      <div class="thanks show" id="thanks">
+        <div class="thanks-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Вы зарегистрированы</h2>
+        <p>Ждём вас <span data-when="sentence">24 декабря в 17:00 по Москве (19:00 по Астане)</span>.</p>
+        <p id="thanks-wa">Ссылку на эфир и напоминания пришлём в WhatsApp на номер <b id="thanks-phone"></b>.</p>
+        <!-- Необязательный вопрос после регистрации: ответ дописывается к регистрации (sendRole) -->
+        <div class="role-ask" id="role-ask">
+          <div class="role-q">Кто вы? Так эфир будет полезнее именно вам</div>
+          <div class="role-opts">
+            <button type="button" data-role="business">Бизнес</button>
+            <button type="button" data-role="integrator">Интегратор</button>
+            <button type="button" data-role="employee">Сотрудник компании</button>
+            <button type="button" data-role="exploring">Изучаю тему</button>
+          </div>
+          <div class="role-done" hidden>Спасибо, учтём!</div>
+        </div>
+        <div class="actions">
+          <!-- Ссылки — когда будут готовы файл подарка и бот напоминаний -->
+          <a class="btn todo" href="#" id="gift">Забрать интеграцию с Kaspi</a>
+          <a class="btn ghost" href="#" id="cal">Добавить в календарь</a>
+        </div>
+        <p class="tg-opt">Удобнее в Telegram? <a href="#" id="tg-btn" class="todo">Подключите бота</a>, и напомним там тоже.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-brand"><img src="assets/nextbot-logo.png" alt="Nextbot" width="96" height="16" style="vertical-align:middle;opacity:.7;margin-right:10px">© 2026</div>
+    <address class="ft-req">
+      <p><span class="nw">ТОО «ИИ Платформа» ·</span> <span class="nw">БИН 241140003237 ·</span> <span class="nw">Астана, Казахстан</span></p>
+      <p><span class="nw"><a href="https://wa.me/77788961916" target="_blank" rel="noopener">+7 778 896 19 16</a> ·</span> <a href="mailto:dev@nextbot.kz">dev@nextbot.kz</a></p>
+      <p><span class="nw"><a href="https://app.nextbot.kz/docs/privacy_KZ.html" target="_blank" rel="noopener">Политика конфиденциальности</a> ·</span> <span class="nw"><a href="https://app.nextbot.kz/docs/privacy" target="_blank" rel="noopener">Обработка данных</a> ·</span> <a href="https://app.nextbot.kz/docs/agreement_kz" target="_blank" rel="noopener">Публичная оферта</a></p>
+    </address>
+  </div>
+</footer>
+
+<script src="assets/local-time.js?v=2"></script>
+<script>
+  // Эфир: 24.12.2026, 17:00 по Москве = 14:00 UTC; длительность до 1,5 часа
+  const START = new Date(Date.UTC(2026, 11, 24, 14, 0, 0));
+  const END = new Date(Date.UTC(2026, 11, 24, 15, 30, 0));
+  const TITLE = 'Эфир Nextbot: как собрать ИИ-агента для бизнеса за один вечер';
+  const DETAILS = 'Бесплатный эфир Nextbot. Ведёт Константин Бегенеев, основатель Nextbot. Ссылку пришлём за час до начала.';
+
+  // Номер из формы регистрации (хранилище вкладки). Если страницу открыли напрямую — без номера.
+  let reg = null;
+  try { reg = JSON.parse(sessionStorage.getItem('nb_reg')); } catch (e) {}
+  if (reg && reg.phone) document.getElementById('thanks-phone').textContent = reg.phone;
+  else document.getElementById('thanks-wa').textContent = 'Ссылку на\u00a0эфир и\u00a0напоминания пришлём в\u00a0WhatsApp на\u00a0номер из\u00a0формы.';
+
+  // Календарь: одна кнопка. iPhone, iPad и Mac — файл .ics (откроется Apple Календарь),
+  // остальные устройства — Google Календарь в новой вкладке.
+  const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(TITLE)
+    + '&dates=' + fmt(START) + '/' + fmt(END)
+    + '&details=' + encodeURIComponent(DETAILS);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nextbot//Efir//RU', 'BEGIN:VEVENT',
+    'UID:efir-2026-12-24@nextbot.ru', 'DTSTAMP:' + fmt(new Date()), 'DTSTART:' + fmt(START), 'DTEND:' + fmt(END),
+    'SUMMARY:' + TITLE, 'DESCRIPTION:' + DETAILS,
+    'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Через час эфир Nextbot', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  const cal = document.getElementById('cal');
+  if (isApple) {
+    cal.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    cal.download = 'nextbot-efir-24-12.ics';
+  } else {
+    cal.href = gcalUrl;
+    cal.target = '_blank';
+    cal.rel = 'noopener';
+  }
+
+  // Роль (необязательно). Когда будет Бизон или CRM — дописать роль к регистрации по телефону.
+  async function sendRole(role) {
+    console.log('Роль (макет, никуда не отправлена):', { phone: reg?.phone, role });
+    return true;
+  }
+  document.querySelectorAll('.role-opts button').forEach(btn => btn.addEventListener('click', async () => {
+    document.querySelectorAll('.role-opts button').forEach(b => b.classList.toggle('on', b === btn));
+    if (await sendRole(btn.dataset.role)) document.querySelector('.role-done').hidden = false;
+  }));
+</script>
+</body>
+</html>
