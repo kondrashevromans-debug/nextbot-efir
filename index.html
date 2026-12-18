@@ -158,6 +158,12 @@
             <div class="error">Укажите номер с кодом страны</div>
           </div>
 
+          <div class="field" id="f-email">
+            <label class="t" for="email">E-mail <small>— пришлём запись эфира и материалы</small></label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@mail.ru">
+            <div class="error">Проверьте адрес почты</div>
+          </div>
+
           <!-- Метки источника: заполняются из адреса страницы (?utm_source=…&ref=…) -->
           <input type="hidden" name="utm_source">
           <input type="hidden" name="utm_medium">
@@ -333,6 +339,7 @@
     const check = [
       ['f-name', (fd.get('name') || '').trim().length > 0],
       ['f-contact', (fd.get('phone') || '').replace(/\D/g, '').length >= 10],
+      ['f-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((fd.get('email') || '').trim())],
       ['f-consent', !!fd.get('consent')],
     ];
     let ok = true;
@@ -343,7 +350,7 @@
     data.registered_at = new Date().toISOString();
     if (await sendRegistration(data)) {
       // Номер передаём через хранилище вкладки, а не через адрес: так он не попадёт в аналитику
-      sessionStorage.setItem('nb_reg', JSON.stringify({ name: data.name, phone: data.phone }));
+      sessionStorage.setItem('nb_reg', JSON.stringify({ name: data.name, phone: data.phone, email: data.email }));
       location.href = 'spasibo.html';
     }
   });

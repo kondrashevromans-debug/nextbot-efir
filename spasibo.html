@@ -27,7 +27,7 @@
         <div class="thanks-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h2>Вы зарегистрированы</h2>
         <p>Ждём вас <span data-when="sentence">24 декабря в 17:00 по Москве (19:00 по Астане)</span>.</p>
-        <p id="thanks-wa">Ссылку на эфир и напоминания пришлём в WhatsApp на номер <b id="thanks-phone"></b>.</p>
+        <p id="thanks-wa">Ссылку на эфир и напоминания пришлём в WhatsApp на номер <b id="thanks-phone"></b>, запись и материалы — на почту <b id="thanks-email"></b>.</p>
         <!-- Необязательный вопрос после регистрации: ответ дописывается к регистрации (sendRole) -->
         <div class="role-ask" id="role-ask">
           <div class="role-q">Кто вы? Так эфир будет полезнее именно вам</div>
@@ -70,8 +70,10 @@
   // Номер из формы регистрации (хранилище вкладки). Если страницу открыли напрямую — без номера.
   let reg = null;
   try { reg = JSON.parse(sessionStorage.getItem('nb_reg')); } catch (e) {}
-  if (reg && reg.phone) document.getElementById('thanks-phone').textContent = reg.phone;
-  else document.getElementById('thanks-wa').textContent = 'Ссылку на\u00a0эфир и\u00a0напоминания пришлём в\u00a0WhatsApp на\u00a0номер из\u00a0формы.';
+  if (reg && reg.phone && reg.email) {
+    document.getElementById('thanks-phone').textContent = reg.phone;
+    document.getElementById('thanks-email').textContent = reg.email;
+  } else document.getElementById('thanks-wa').textContent = 'Ссылку на\u00a0эфир и\u00a0напоминания пришлём в\u00a0WhatsApp, запись и\u00a0материалы\u00a0— на\u00a0почту из\u00a0формы.';
 
   // Календарь: одна кнопка. iPhone, iPad и Mac — файл .ics (откроется Apple Календарь),
   // остальные устройства — Google Календарь в новой вкладке.
